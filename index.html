@@ -4,53 +4,69 @@
 <title>ch9-2使用CSS製作多層級選單(2)</title>
 <meta charset="utf-8">
 <style>
+body {
+    background-color: #f4f6f9; /* 淺灰底色襯托漸層選單 */
+    padding: 20px;
+}
 ul {
     margin: 0;
     padding: 0;
     list-style-type: none; 
 }
 .menu {
-    font-family: '標楷體';
+    font-family: '標楷體', 'Microsoft JhengHei', sans-serif;
     font-size: 20px;
 }
 .menu > li { /*子選擇器，只有第一層*/
     float: left;
+    margin-right: 6px; /* 主選單按鈕之間留一點呼吸空間 */
 }
 .menu li {
     position: relative;
     padding: 0px;
-    border: #d4a017 1px solid; /* 虛線改為實線 */
-    border-radius: 10%;        /* 10% 圓角 */
-    min-width: 120px;
+    border: rgba(255, 255, 255, 0.7) 1.5px solid; /* 半透明白色實線邊框，融入漸層 */
+    border-radius: 10%;
+    min-width: 130px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12); /* 增加立體浮起陰影 */
+    margin-bottom: 3px; /* 子選單項目間微幅間距 */
 }
 .menu ul {
     position: absolute;
     z-index: 10;
     top: 100%;
     left: 0;
-    display: none; /*預設ul不顯示*/
+    padding-top: 4px; /* 與第一層保持微距同時確保滑鼠移動不中斷 */
+    display: none;
 }
 .menu ul li > ul { /*定義上一層ul li與下一層ul的距離*/
     z-index: 20;
     top: 0;
     left: 100%;
+    padding-top: 0;
+    padding-left: 4px; /* 與上一層右側保持微距同時確保滑鼠移動不中斷 */
 }
 .menu a {
     display: block;
-    padding: 10px;
+    padding: 12px 15px;
     text-decoration: none;
-    text-align: center;        /* 文字置中 */
-    background-color: #fff176; /* 預設黃色背景 */
-    border-radius: 10%;        /* 配合外框圓角 */
-    color: #333333;
+    text-align: center;
+    /* 預設漸變彩色：藍紫 -> 粉紫 -> 珊瑚橘 */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #ff758c 100%);
+    border-radius: 10%;
+    color: #ffffff;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.25); /* 文字微陰影提升清晰度 */
+    transition: all 0.25s ease; /* 滑鼠移入平滑漸變動畫 */
 }
 .menu li:hover > a {
-    background-color: #ffb300; /* 滑鼠移入改為金黃色 */
-    color: #000000;
-    font-weight: bold;
+    /* 滑鼠移入漸變彩色：金黃 -> 亮橘 -> 桃紅 */
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 50%, #f5576c 100%);
+    color: #ffffff;
+    transform: translateY(-1px); /* 移入時微幅上浮 */
+    box-shadow: 0 6px 14px rgba(245, 87, 108, 0.35);
 }
 .menu li:hover > ul {
-    display: block; /*移動到li，li下一層的ul才顯示*/
+    display: block;
 }
 </style>
 </head>
